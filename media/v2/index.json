@@ -322,5 +322,61 @@
  "r-frage38": {
   "dur": 6,
   "cover_ms": 1000
+ },
+ "r-frage39": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-frage40": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-frage41": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-frage42": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-frage43": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-frage44": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-frage45": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "stimmt21": {
+  "dur": 17,
+  "cover_ms": 1500
+ },
+ "r-lieber19": {
+  "dur": 5.5,
+  "cover_ms": 1500
+ },
+ "r-ticken24": {
+  "dur": 16,
+  "cover_ms": 1500
+ },
+ "stimmt22": {
+  "dur": 16.8,
+  "cover_ms": 1500
+ },
+ "r-lieber20": {
+  "dur": 5.5,
+  "cover_ms": 1500
+ },
+ "stimmt23": {
+  "dur": 17.2,
+  "cover_ms": 1500
+ },
+ "r-ticken26": {
+  "dur": 16.2,
+  "cover_ms": 1500
  }
 }
