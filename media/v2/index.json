@@ -378,5 +378,61 @@
  "r-ticken26": {
   "dur": 16.2,
   "cover_ms": 1500
+ },
+ "stimmt24": {
+  "dur": 17.4,
+  "cover_ms": 1500
+ },
+ "r-frage46": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-lieber21": {
+  "dur": 5.5,
+  "cover_ms": 1500
+ },
+ "r-frage47": {
+  "dur": 5,
+  "cover_ms": 1000
+ },
+ "stimmt25": {
+  "dur": 17.4,
+  "cover_ms": 1500
+ },
+ "r-frage48": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-ticken29": {
+  "dur": 15.8,
+  "cover_ms": 1500
+ },
+ "r-frage49": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-lieber22": {
+  "dur": 5.5,
+  "cover_ms": 1500
+ },
+ "r-frage50": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "stimmt26": {
+  "dur": 17,
+  "cover_ms": 1500
+ },
+ "r-frage51": {
+  "dur": 6,
+  "cover_ms": 1000
+ },
+ "r-ticken30": {
+  "dur": 15.8,
+  "cover_ms": 1500
+ },
+ "r-frage52": {
+  "dur": 6,
+  "cover_ms": 1000
  }
 }
