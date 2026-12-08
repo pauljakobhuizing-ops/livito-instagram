@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../brand.css">
+<style>
+.pin{width:1000px;height:1500px;position:relative;overflow:hidden;padding:92px 84px 80px;display:flex;flex-direction:column;margin:0 0 40px}
+.kopf{font-weight:500;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
+.h{font-family:'Inter Tight';font-weight:600;line-height:1.06;letter-spacing:-.015em;margin:40px 0 0;text-wrap:balance}
+.mitte{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.thead{display:flex;justify-content:space-between;font-weight:500;font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding:0 26px 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:28px 26px;border-top:2px solid;font-size:40px;line-height:1.2}
+.row:last-child{border-bottom:2px solid}
+.row .r{font-family:'Inter Tight';font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row.drei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:20px;font-size:36px}
+.row.drei .r{text-align:left;white-space:normal}
+.li{display:flex;gap:30px;align-items:flex-start;padding:28px 0;border-top:2px solid;font-size:42px;line-height:1.22}
+.li:last-child{border-bottom:2px solid}
+.li .n{font-family:'Inter Tight';font-weight:600;flex:none;min-width:64px;font-variant-numeric:tabular-nums}
+.boxen{display:flex;gap:28px}
+.box{flex:1;padding:40px 34px;display:flex;flex-direction:column;gap:22px}
+.box .t{font-family:'Inter Tight';font-weight:600;font-size:52px;line-height:1.05}
+.box .z{font-size:36px;line-height:1.25}
+.box .p{font-size:30px;line-height:1.3;opacity:.85}
+.jn{display:flex;gap:28px}
+.jn .sp{flex:1}
+.jn .lab{font-family:'Inter Tight';font-weight:600;font-size:48px;padding:0 0 18px;border-bottom:3px solid}
+.jn .e{font-size:38px;line-height:1.22;padding:24px 0;border-bottom:2px solid}
+.gross{font-family:'Inter Tight';font-weight:600;font-size:150px;line-height:1.02;letter-spacing:-.02em;margin:0}
+.klein{font-family:'Inter Tight';font-weight:600;font-size:90px;line-height:1.05;letter-spacing:-.015em;margin:24px 0 0}
+.note{font-size:30px;line-height:1.4;margin:40px 0 0;text-wrap:pretty}
+.fuss{display:flex;align-items:center;gap:22px;font-size:30px;font-weight:500;margin:36px 0 0}
+.fuss svg{width:56px;height:56px;display:block}
+</style>
+</head>
+<body>
+<script src="../v2/common.js"></script>
+<script src="pins.js"></script>
+<script>
+const G = {
+  hell:  { bg:'#F7F5F1', fg:'#201E1A', sub:'#4A473F', lab:'#8A8578', acc:'#1D4442', line:'rgba(32,30,26,.16)', hi:'#1D4442', hifg:'#FFFFFF', box:'#1D4442', boxfg:'#FFFFFF', box2:'#D6DED8', box2fg:'#201E1A', sig:'#1D4442' },
+  nebel: { bg:'#D6DED8', fg:'#201E1A', sub:'#2F3A38', lab:'#4A5754', acc:'#1D4442', line:'rgba(29,68,66,.25)', hi:'#1D4442', hifg:'#FFFFFF', box:'#1D4442', boxfg:'#FFFFFF', box2:'#F7F5F1', box2fg:'#201E1A', sig:'#1D4442' },
+  petrol:{ bg:'#1D4442', fg:'#FFFFFF', sub:'#D6DED8', lab:'#D6DED8', acc:'#FFFFFF', line:'rgba(214,222,216,.35)', hi:'#F7F5F1', hifg:'#1D4442', box:'#F7F5F1', boxfg:'#1D4442', box2:'#2C5755', box2fg:'#FFFFFF', sig:'#FFFFFF' },
+};
+const size = t => { const n = t.length; return n <= 30 ? 104 : n <= 42 ? 92 : n <= 52 ? 82 : 74; };
+const T = {
+  tabelle: (p, g) => `${p.kopf && (p.kopf[0]||p.kopf[1]) ? `<div class="thead" style="color:${g.lab}"><span>${p.kopf[0]}</span><span>${p.kopf[1]}</span></div>` : ''}<div>${p.rows.map(r => `<div class="row" style="border-color:${g.line};${r[2] ? `background:${g.hi};color:${g.hifg};` : `color:${g.fg};`}"><span>${fix(r[0])}</span><span class="r">${fix(r[1])}</span></div>`).join('')}</div>`,
+  zweispalten: (p, g) => `<div class="row drei" style="border-color:${g.line};color:${g.lab};font-size:26px;letter-spacing:.1em;text-transform:uppercase;border-top:0;padding-top:0"><span></span><span>${p.spalten[0]}</span><span>${p.spalten[1]}</span></div>${p.rows.map(r => `<div class="row drei" style="border-color:${g.line};color:${g.fg}"><span>${fix(r[0])}</span><span class="r">${fix(r[1])}</span><span class="r">${fix(r[2])}</span></div>`).join('')}`,
+  liste: (p, g) => `<div>${p.items.map((t, i) => `<div class="li" style="border-color:${g.line};color:${g.fg}"><span class="n" style="color:${g.acc}">${p.nummern ? p.nummern[i] : i + 1}</span><span>${fix(t)}</span></div>`).join('')}</div>`,
+  vergleich: (p, g) => `<div class="boxen">${[[p.a, g.box, g.boxfg], [p.b, g.box2, g.box2fg]].map(([b, bg, fg]) => `<div class="box" style="background:${bg};color:${fg}"><span class="t">${fix(b.t)}</span><span class="z">${fix(b.z)}</span><span class="p">${fix(b.p)}</span></div>`).join('')}</div>`,
+  janein: (p, g) => `<div class="jn">${[['Notfall', p.ja], ['Kein Notfall', p.nein]].map(([l, xs]) => `<div class="sp"><div class="lab" style="color:${g.acc};border-color:${g.acc}">${l}</div>${xs.map(x => `<div class="e" style="color:${g.fg};border-color:${g.line}">${fix(x)}</div>`).join('')}</div>`).join('')}</div>`,
+  zahl: (p, g) => `<p class="gross" style="color:${g.acc}">${fix(p.gross)}</p><p class="klein" style="color:${g.fg}">${fix(p.klein)}</p>`,
+};
+for (const p of PINS) {
+  const g = G[p.grund];
+  const d = document.createElement('div'); d.className = 'pin'; d.id = p.id; d.style.background = g.bg;
+  d.innerHTML = `<div class="kopf" style="color:${g.lab}">${p.label}</div>
+    <h1 class="h" style="color:${g.fg};font-size:${size(p.h)}px">${fix(p.h)}</h1>
+    <div class="mitte">${T[p.typ](p, g)}${p.note ? `<p class="note" style="color:${g.sub}">${fix(p.note)}</p>` : ''}</div>
+    <div class="fuss" style="color:${g.fg}">${signet(g.sig)}<span>die-livito-methode.de</span></div>`;
+  document.body.appendChild(d);
+}
+</script>
+</body>
+</html>
