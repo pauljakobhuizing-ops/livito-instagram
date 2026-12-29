@@ -1082,7 +1082,7 @@ frageReel('r-frage50', '2026-12-19', 'Wofür gibst du zwischen den Jahren am lie
   text:'Vier Dinge, die sich am 1. Januar bei deinem Geld ändern. 🌿\n\nDer Mindestlohn steigt auf 14,60 € pro Stunde. Minijobs dürfen dann bis 633 € im Monat bringen. Das Altersvorsorgedepot startet mit Zulagen vom Staat. Und neue Riester-Verträge gibt es nicht mehr, bestehende laufen weiter.\n\nWelche Änderung betrifft dich?',
   slides:[
    { t:'hook', l1:'Vier Dinge, die sich am 1. Januar', l2:'bei deinem Geld ändern.' },
-   { t:'text', h:'1. Mindestlohn', rows:[['2026','13,90 €'],['Ab Januar 2027','14,60 €',true]], q:'Vierte Mindestlohnanpassungsverordnung' },
+   { t:'text', h:'1. Mindestlohn', rows:[['2026','13,90 €'],['Ab Januar 2027','14,60 €',true]], q:'Fünfte Mindestlohnanpassungsverordnung' },
    { t:'text', h:'2. Minijob', rows:[['2026','603 € im Monat'],['Ab Januar 2027','633 € im Monat',true]] },
    { t:'text', h:'3. Altersvorsorgedepot', b:['Startet mit Zulagen vom Staat.', 'Bis zu 540 € im Jahr, dazu bis zu 300 € je Kind.'] },
    { t:'text', h:'4. Riester', b:['Neue Verträge gibt es nicht mehr.', 'Bestehende laufen weiter.'] },
