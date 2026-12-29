@@ -10,7 +10,7 @@ const CHALLENGE_PINS = [
 { id:'s02-weihnachten', board:CB, url:'/vorlagen/spar-challenge-weihnachten', grund:'hell', label:'Spar-Challenge', typ:'kreise', icon:'baum', n:40, wert:15, voll:4, ziel:'600 €',
   h:'Weihnachten 2027 fängt heute an', note:'50 € im Monat, und im Dezember suchst du nur noch Geschenke aus.',
   titel:'Für Weihnachten 2027 sparen: Challenge mit 40 Kreisen',
-  text:'Wer im Januar beginnt, braucht für 600 Euro Weihnachtsgeld nur 50 Euro im Monat. 40 Kreise zu je 15 Euro, zum Ausdrucken und Ausmalen. So beginnt der nächste Januar ohne Minus auf dem Konto.',
+  text:'Wer im Januar beginnt, braucht für 600 Euro Weihnachtsbudget nur 50 Euro im Monat. 40 Kreise zu je 15 Euro zum Ausmalen, damit der nächste Januar ohne Minus beginnt. Die Spar-Challenge gibt es kostenlos per E-Mail.',
   alt:'Spar-Challenge Weihnachten: 40 Kreise zu je 15 Euro ergeben 600 Euro, vier sind schon ausgemalt.' },
 { id:'s03-welche', board:CB, url:'/vorlagen', grund:'nebel', label:'Spar-Challenges 2027', typ:'tabelle',
   h:'Worauf sparst du 2027?', kopf:['Spar-Challenge','Beispielziel'],
