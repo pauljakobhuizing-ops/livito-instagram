@@ -29,13 +29,25 @@
 .gross{font-family:'Inter Tight';font-weight:600;font-size:150px;line-height:1.02;letter-spacing:-.02em;margin:0}
 .klein{font-family:'Inter Tight';font-weight:600;font-size:90px;line-height:1.05;letter-spacing:-.015em;margin:24px 0 0}
 .note{font-size:30px;line-height:1.4;margin:40px 0 0;text-wrap:pretty}
+.blatt{display:block;width:470px;margin:30px auto 0;transform:rotate(-2deg);box-shadow:0 30px 60px rgba(20,30,28,.28),0 6px 14px rgba(20,30,28,.16);border-radius:4px}
+.pille{align-self:center;display:inline-block;margin:56px auto 0;padding:16px 34px;font-size:30px;font-weight:500;border-radius:999px}
 .fuss{display:flex;align-items:center;gap:22px;font-size:30px;font-weight:500;margin:36px 0 0}
 .fuss svg{width:56px;height:56px;display:block}
+.kr{display:grid;grid-template-columns:repeat(8,1fr);gap:18px 20px}
+.kr.dreissig{grid-template-columns:repeat(6,1fr);gap:18px 34px;padding:0 60px}
+.kr i{display:block;aspect-ratio:1;border:4px solid;border-radius:50%}
+.krkopf{display:flex;align-items:center;justify-content:space-between;margin:0 0 34px}
+.krkopf svg{width:110px;height:110px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.krkopf b{font-family:'Inter Tight';font-weight:600;font-size:88px;letter-spacing:-.02em;line-height:1}
+.krkopf span{display:block;font-size:34px;margin:14px 0 0}
 </style>
 </head>
 <body>
 <script src="../v2/common.js"></script>
 <script src="pins.js"></script>
+<script src="pins-vorlagen.js"></script>
+<script src="pins-jahresstart.js"></script>
+<script src="pins-challenges.js"></script>
 <script>
 const G = {
   hell:  { bg:'#F7F5F1', fg:'#201E1A', sub:'#4A473F', lab:'#8A8578', acc:'#1D4442', line:'rgba(32,30,26,.16)', hi:'#1D4442', hifg:'#FFFFFF', box:'#1D4442', boxfg:'#FFFFFF', box2:'#D6DED8', box2fg:'#201E1A', sig:'#1D4442' },
@@ -43,12 +55,27 @@ const G = {
   petrol:{ bg:'#1D4442', fg:'#FFFFFF', sub:'#D6DED8', lab:'#D6DED8', acc:'#FFFFFF', line:'rgba(214,222,216,.35)', hi:'#F7F5F1', hifg:'#1D4442', box:'#F7F5F1', boxfg:'#1D4442', box2:'#2C5755', box2fg:'#FFFFFF', sig:'#FFFFFF' },
 };
 const size = t => { const n = t.length; return n <= 30 ? 104 : n <= 42 ? 92 : n <= 52 ? 82 : 74; };
+const ICON = {
+  koffer:'<rect x="8" y="16" width="32" height="24" rx="3"/><path d="M18 16v-6h12v6M16 16v24M32 16v24"/>',
+  baum:'<path d="M24 5l9 12h-5l8 11h-6l8 11H10l8-11h-6l8-11h-5zM24 39v5"/>',
+  haus:'<path d="M7 23L24 8l17 15M11 20v21h26V20"/><circle cx="24" cy="26" r="3"/><path d="M24 29v6"/>',
+  auto:'<path d="M6 32v-7l5-2 4-9h18l4 9 5 2v7zM11 23h26"/><circle cx="14" cy="33" r="4"/><circle cx="34" cy="33" r="4"/>',
+  geschenk:'<rect x="8" y="17" width="32" height="8"/><path d="M11 25v16h26V25M24 17v24M24 17c-10 0-11-10-5-10 4 0 5 6 5 10c0-4 1-10 5-10 6 0 5 10-5 10"/>',
+  ringe:'<circle cx="17" cy="28" r="11"/><circle cx="31" cy="28" r="11"/>',
+  wagen:'<path d="M10 19h30a15 13 0 0 1-30 0zM25 19V7a13 12 0 0 1 14 12M10 19L7 11H3"/><circle cx="17" cy="39" r="3"/><circle cx="33" cy="39" r="3"/>',
+  schirm:'<path d="M5 25a19 18 0 0 1 38 0zM24 7V4M24 25v14a4 4 0 0 1-8 0"/>',
+  note:'<circle cx="13" cy="36" r="5"/><circle cx="34" cy="32" r="5"/><path d="M18 36V12l21-4v24"/>',
+  sofa:'<path d="M11 24v-9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v9M6 24a4 4 0 0 1 8 0v5h20v-5a4 4 0 0 1 8 0v13H6zM10 37v4M38 37v4"/>',
+  handy:'<rect x="14" y="5" width="20" height="38" rx="4"/><path d="M22 37h4"/>',
+};
 const T = {
+  kreise: (p, g) => `<div class="krkopf"><div style="color:${g.fg}"><b>${fix(p.ziel)}</b><span style="color:${g.sub}">${p.n} Kreise zu je ${fix(p.wert + ' €')}</span></div><svg viewBox="0 0 48 48" stroke="${g.acc}">${ICON[p.icon]}</svg></div><div class="kr${p.n === 30 ? ' dreissig' : ''}">${Array.from({ length:p.n }, (_, i) => `<i style="border-color:${g.acc};${i < p.voll ? `background:${g.acc}` : ''}"></i>`).join('')}</div>`,
   tabelle: (p, g) => `${p.kopf && (p.kopf[0]||p.kopf[1]) ? `<div class="thead" style="color:${g.lab}"><span>${p.kopf[0]}</span><span>${p.kopf[1]}</span></div>` : ''}<div>${p.rows.map(r => `<div class="row" style="border-color:${g.line};${r[2] ? `background:${g.hi};color:${g.hifg};` : `color:${g.fg};`}"><span>${fix(r[0])}</span><span class="r">${fix(r[1])}</span></div>`).join('')}</div>`,
   zweispalten: (p, g) => `<div class="row drei" style="border-color:${g.line};color:${g.lab};font-size:26px;letter-spacing:.1em;text-transform:uppercase;border-top:0;padding-top:0"><span></span><span>${p.spalten[0]}</span><span>${p.spalten[1]}</span></div>${p.rows.map(r => `<div class="row drei" style="border-color:${g.line};color:${g.fg}"><span>${fix(r[0])}</span><span class="r">${fix(r[1])}</span><span class="r">${fix(r[2])}</span></div>`).join('')}`,
   liste: (p, g) => `<div>${p.items.map((t, i) => `<div class="li" style="border-color:${g.line};color:${g.fg}"><span class="n" style="color:${g.acc}">${p.nummern ? p.nummern[i] : i + 1}</span><span>${fix(t)}</span></div>`).join('')}</div>`,
   vergleich: (p, g) => `<div class="boxen">${[[p.a, g.box, g.boxfg], [p.b, g.box2, g.box2fg]].map(([b, bg, fg]) => `<div class="box" style="background:${bg};color:${fg}"><span class="t">${fix(b.t)}</span><span class="z">${fix(b.z)}</span><span class="p">${fix(b.p)}</span></div>`).join('')}</div>`,
   janein: (p, g) => `<div class="jn">${[['Notfall', p.ja], ['Kein Notfall', p.nein]].map(([l, xs]) => `<div class="sp"><div class="lab" style="color:${g.acc};border-color:${g.acc}">${l}</div>${xs.map(x => `<div class="e" style="color:${g.fg};border-color:${g.line}">${fix(x)}</div>`).join('')}</div>`).join('')}</div>`,
+  vorlage: (p, g) => `<img class="blatt" src="../../media/vorlagen-vorschau/${p.bild}.webp" alt="">`,
   zahl: (p, g) => `<p class="gross" style="color:${g.acc}">${fix(p.gross)}</p><p class="klein" style="color:${g.fg}">${fix(p.klein)}</p>`,
 };
 for (const p of PINS) {
@@ -56,7 +83,7 @@ for (const p of PINS) {
   const d = document.createElement('div'); d.className = 'pin'; d.id = p.id; d.style.background = g.bg;
   d.innerHTML = `<div class="kopf" style="color:${g.lab}">${p.label}</div>
     <h1 class="h" style="color:${g.fg};font-size:${size(p.h)}px">${fix(p.h)}</h1>
-    <div class="mitte">${T[p.typ](p, g)}${p.note ? `<p class="note" style="color:${g.sub}">${fix(p.note)}</p>` : ''}</div>
+    <div class="mitte">${T[p.typ](p, g)}${p.typ==='vorlage' && p.note ? `<span class="pille" style="background:${g.box};color:${g.boxfg}">${fix(p.note)}</span>` : p.note ? `<p class="note" style="color:${g.sub}">${fix(p.note)}</p>` : ''}</div>
     <div class="fuss" style="color:${g.fg}">${signet(g.sig)}<span>die-livito-methode.de</span></div>`;
   document.body.appendChild(d);
 }
